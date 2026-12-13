@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Вход — AuraPlan</title>
+  <link rel="icon" href="{{ url_for('static', filename='favicon.svg') }}" type="image/svg+xml">
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+</head>
+<body class="min-h-screen bg-[#0f111a] text-slate-100 flex items-center justify-center p-4">
+  <form method="post" class="w-full max-w-sm bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-4 shadow-2xl">
+    <h1 class="text-lg font-bold">AuraPlan</h1>
+    <p class="text-xs text-slate-400">Введите пароль, чтобы открыть планировщик.</p>
+    {% if error %}<div class="text-xs text-rose-300 bg-rose-500/10 border border-rose-500/30 rounded-lg px-3 py-2">{{ error }}</div>{% endif %}
+    <input type="password" name="password" autofocus required placeholder="Пароль"
+           class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-indigo-500">
+    <button class="w-full py-2.5 rounded-xl text-sm font-medium bg-indigo-600 hover:bg-indigo-500">Войти</button>
+  </form>
+</body>
+</html>
